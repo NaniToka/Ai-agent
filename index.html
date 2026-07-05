@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JanVoice AI – Empowering Citizens, Empowering Democracy</title>
+  <link rel="stylesheet" href="styles/landing.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="20" fill="url(#brandGrad)"/>
+          <path d="M12 20c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="3" fill="#fff"/>
+          <path d="M20 10v2M20 28v2M10 20h2M28 20h2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#4F46E5"/>
+              <stop offset="100%" stop-color="#06B6D4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-name">JanVoice <span class="brand-ai">AI</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#stats">Impact</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="dashboard.html" class="btn-ghost">Sign In</a>
+      <a href="dashboard.html" class="btn-primary">Get Started</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered Governance Platform
+      </div>
+      <h1 class="hero-title">
+        Your Voice, <br/>
+        <span class="gradient-text">Amplified by AI</span><br/>
+        for Better India
+      </h1>
+      <p class="hero-subtitle">
+        JanVoice AI bridges the gap between citizens and their elected representatives using cutting-edge artificial intelligence — making democracy smarter, faster, and more responsive.
+      </p>
+      <div class="hero-cta">
+        <a href="dashboard.html" class="btn-hero-primary">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Launch Platform
+        </a>
+        <a href="#how-it-works" class="btn-hero-secondary">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4V8z" fill="currentColor"/></svg>
+          Watch Demo
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span>Trusted by</span>
+        <div class="trust-badges">
+          <div class="trust-badge">🏛️ 500+ MPs</div>
+          <div class="trust-badge">🏙️ 28 States</div>
+          <div class="trust-badge">👥 2M+ Citizens</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ai-dashboard-preview">
+        <div class="preview-header">
+          <div class="preview-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="preview-title">AI Analysis Dashboard</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-card card-purple">
+            <div class="preview-card-icon">📊</div>
+            <div class="preview-card-info">
+              <span class="pci-label">Issues Resolved</span>
+              <span class="pci-value">12,847</span>
+              <span class="pci-change up">↑ 24% this month</span>
+            </div>
+          </div>
+          <div class="preview-card card-blue">
+            <div class="preview-card-icon">🤖</div>
+            <div class="preview-card-info">
+              <span class="pci-label">AI Categorized</span>
+              <span class="pci-value">98.7%</span>
+              <span class="pci-change up">↑ Accuracy</span>
+            </div>
+          </div>
+          <div class="preview-ai-bar">
+            <span class="ai-bar-label">AI Priority Analysis</span>
+            <div class="ai-bars">
+              <div class="ai-bar-row">
+                <span>Infrastructure</span>
+                <div class="ai-bar-track"><div class="ai-bar-fill" style="width:78%;background:linear-gradient(90deg,#4F46E5,#7C3AED)"></div></div>
+                <span>78%</span>
+              </div>
+              <div class="ai-bar-row">
+                <span>Healthcare</span>
+                <div class="ai-bar-track"><div class="ai-bar-fill" style="width:62%;background:linear-gradient(90deg,#06B6D4,#0EA5E9)"></div></div>
+                <span>62%</span>
+              </div>
+              <div class="ai-bar-row">
+                <span>Education</span>
+                <div class="ai-bar-track"><div class="ai-bar-fill" style="width:45%;background:linear-gradient(90deg,#10B981,#059669)"></div></div>
+                <span>45%</span>
+              </div>
+            </div>
+          </div>
+          <div class="preview-pulse">
+            <div class="pulse-dot"></div>
+            <span>AI actively processing 347 new issues…</span>
+          </div>
+        </div>
+      </div>
+      <!-- Floating cards -->
+      <div class="float-card float-card-1">
+        <span>🎯</span>
+        <div>
+          <strong>Smart Prioritization</strong>
+          <p>AI ranks issues by urgency</p>
+        </div>
+      </div>
+      <div class="float-card float-card-2">
+        <span>✅</span>
+        <div>
+          <strong>Issue Resolved</strong>
+          <p>Road repair — Ward 14</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ========== FEATURES ========== -->
+<section class="features" id="features">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-tag">Powerful Features</div>
+      <h2 class="section-title">Everything You Need for <span class="gradient-text">Smarter Governance</span></h2>
+      <p class="section-subtitle">Three integrated portals working together powered by state-of-the-art AI to transform how citizens and their representatives communicate.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card feature-card-hero">
+        <div class="feature-icon-wrap icon-purple">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="currentColor"/></svg>
+        </div>
+        <h3>AI-Powered Classification</h3>
+        <p>Advanced NLP automatically categorizes issues by department, urgency, and location — cutting manual triage time by 90%.</p>
+        <div class="feature-tags">
+          <span>NLP</span><span>Auto-routing</span><span>Multi-language</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap icon-blue">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 3h18v18H3V3zm16 16V5H5v14h14zM7 7h4v4H7V7zm6 0h4v4h-4V7zm-6 6h4v4H7v-4zm6 0h4v4h-4v-4z" fill="currentColor"/></svg>
+        </div>
+        <h3>Real-time Analytics</h3>
+        <p>Live dashboards with heatmaps, trend analysis, and predictive insights to stay ahead of constituency needs.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap icon-teal">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" fill="currentColor"/></svg>
+        </div>
+        <h3>Citizen Communication</h3>
+        <p>Two-way messaging with auto-translated responses, push notifications, and status tracking for every submission.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap icon-orange">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Smart Prioritization</h3>
+        <p>AI scores each issue on impact, urgency, and feasibility — giving MPs a clear, data-driven action list every morning.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap icon-green">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Accountability Tracking</h3>
+        <p>End-to-end transparency with full audit trails, SLA monitoring, and automated escalation for unresolved issues.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap icon-pink">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Secure & Compliant</h3>
+        <p>End-to-end encryption, Aadhaar-based verification, and full compliance with India's data protection frameworks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="stats" id="stats">
+  <div class="stats-bg">
+    <div class="stats-orb"></div>
+  </div>
+  <div class="section-container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" data-target="2000000">0</div>
+        <div class="stat-label">Citizens Registered</div>
+        <div class="stat-sublabel">Across 28 states</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="500">0</div>
+        <div class="stat-label">MPs Onboarded</div>
+        <div class="stat-sublabel">From all major parties</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="98">0</div>
+        <div class="stat-label">% AI Accuracy</div>
+        <div class="stat-sublabel">Issue classification rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="47">0</div>
+        <div class="stat-label">Hours Avg Resolution</div>
+        <div class="stat-sublabel">Down from 3 months</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-tag">Simple Process</div>
+      <h2 class="section-title">How <span class="gradient-text">JanVoice AI</span> Works</h2>
+      <p class="section-subtitle">From a citizen's complaint to a government action — in four intelligent steps.</p>
+    </div>
+    <div class="steps-container">
+      <div class="steps-line"></div>
+      <div class="step-item">
+        <div class="step-number">01</div>
+        <div class="step-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Citizen Submits Issue</h3>
+        <p>Citizens report problems via text, voice, or photo in any of 22 Indian languages. Our app works even on 2G networks.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-number">02</div>
+        <div class="step-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>AI Processes & Classifies</h3>
+        <p>Our AI engine instantly categorizes, tags, geo-locates, and scores urgency — routing to the right department automatically.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-number">03</div>
+        <div class="step-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>MP Reviews & Acts</h3>
+        <p>MPs see a smart inbox with AI-curated priorities, constituency heatmaps, and one-click action tools to dispatch teams.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-number">04</div>
+        <div class="step-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Issue Resolved & Closed</h3>
+        <p>Citizen gets notified, rates the resolution, and the data feeds back into our AI to continually improve outcomes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PORTALS PREVIEW ========== -->
+<section class="portals-preview">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-tag">Three Portals</div>
+      <h2 class="section-title">Designed for <span class="gradient-text">Every Stakeholder</span></h2>
+    </div>
+    <div class="portals-grid">
+      <a href="dashboard.html?portal=citizen" class="portal-card portal-citizen">
+        <div class="portal-card-bg"></div>
+        <div class="portal-icon">👤</div>
+        <h3>Citizen Portal</h3>
+        <p>Submit issues, track resolution status, communicate with local representatives, and engage with your community.</p>
+        <ul class="portal-features">
+          <li>✓ Voice & text issue submission</li>
+          <li>✓ Real-time status updates</li>
+          <li>✓ Multi-language support</li>
+          <li>✓ Community voting on issues</li>
+        </ul>
+        <div class="portal-cta">Open Portal →</div>
+      </a>
+      <a href="dashboard.html?portal=mp" class="portal-card portal-mp portal-featured">
+        <div class="portal-featured-badge">Most Powerful</div>
+        <div class="portal-card-bg"></div>
+        <div class="portal-icon">🏛️</div>
+        <h3>MP Portal</h3>
+        <p>AI-curated constituency dashboard, priority inbox, analytics, and direct communication tools for elected representatives.</p>
+        <ul class="portal-features">
+          <li>✓ AI priority engine</li>
+          <li>✓ Constituency heatmaps</li>
+          <li>✓ Department routing</li>
+          <li>✓ Performance analytics</li>
+        </ul>
+        <div class="portal-cta">Open Portal →</div>
+      </a>
+      <a href="dashboard.html?portal=admin" class="portal-card portal-admin">
+        <div class="portal-card-bg"></div>
+        <div class="portal-icon">⚙️</div>
+        <h3>Admin Portal</h3>
+        <p>System-wide oversight, user management, AI model controls, and comprehensive reporting for platform administrators.</p>
+        <ul class="portal-features">
+          <li>✓ System-wide analytics</li>
+          <li>✓ User & role management</li>
+          <li>✓ AI model monitoring</li>
+          <li>✓ Audit & compliance logs</li>
+        </ul>
+        <div class="portal-cta">Open Portal →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="testimonials" id="testimonials">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-tag">Testimonials</div>
+      <h2 class="section-title">Trusted by <span class="gradient-text">Leaders Across India</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"JanVoice AI has completely transformed how I engage with my constituency. I now resolve 3x more issues in half the time. The AI prioritization is remarkably accurate."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">RK</div>
+          <div class="author-info">
+            <strong>Rajesh Kumar</strong>
+            <span>MP, Lucknow East</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card testimonial-featured">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I submitted a complaint about our broken road in Hindi and within 2 days it was fixed. The app kept me updated at every step. This is what democracy should feel like."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#06B6D4,#0EA5E9)">PS</div>
+          <div class="author-info">
+            <strong>Priya Sharma</strong>
+            <span>Citizen, Patna</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As an administrator, the system overview is outstanding. The AI model performance metrics and audit trails give us complete confidence in the platform's integrity."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#10B981,#059669)">AM</div>
+          <div class="author-info">
+            <strong>Anita Mehta</strong>
+            <span>District Administrator, Pune</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta-section">
+  <div class="cta-bg">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+  </div>
+  <div class="section-container">
+    <div class="cta-content">
+      <div class="cta-icon">🚀</div>
+      <h2>Ready to Transform <span class="gradient-text-light">Your Constituency?</span></h2>
+      <p>Join thousands of citizens and hundreds of MPs already using JanVoice AI to build a better India, together.</p>
+      <div class="cta-buttons">
+        <a href="dashboard.html" class="btn-cta-primary">
+          Launch Dashboard
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="dashboard.html" class="btn-cta-secondary">View Live Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="url(#footerBrandGrad)"/>
+              <path d="M12 20c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="3" fill="#fff"/>
+              <path d="M20 10v2M20 28v2M10 20h2M28 20h2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="footerBrandGrad" x1="0" y1="0" x2="40" y2="40">
+                  <stop offset="0%" stop-color="#4F46E5"/>
+                  <stop offset="100%" stop-color="#06B6D4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="brand-name">JanVoice <span class="brand-ai">AI</span></span>
+        </div>
+        <p class="footer-tagline">Empowering Citizens, Empowering Democracy through Artificial Intelligence.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="GitHub">⌨</a>
+        </div>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-links-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#">Citizen Portal</a></li>
+            <li><a href="#">MP Portal</a></li>
+            <li><a href="#">Admin Portal</a></li>
+            <li><a href="#">API Access</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press Kit</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Data Protection</a></li>
+            <li><a href="#">RTI Portal</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 JanVoice AI. Made with ❤️ for a better India. All rights reserved.</p>
+      <p>Built under Digital India Initiative · ISO 27001 Certified · NIC Compliant</p>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JanVoice AI - Dashboard</title>
+  <link rel="stylesheet" href="styles/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon-sm">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="20" fill="url(#dbG)"/>
+        <path d="M12 20c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="3" fill="#fff"/>
+        <path d="M20 10v2M20 28v2M10 20h2M28 20h2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <defs><linearGradient id="dbG" x1="0" y1="0" x2="40" y2="40">
+          <stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/>
+        </linearGradient></defs>
+      </svg>
+    </div>
+    <span>JanVoice <b>AI</b></span>
+  </div>
+  <div class="portal-switcher">
+    <button class="portal-btn active" data-portal="citizen" onclick="switchPortal('citizen')">
+      <span>&#128100;</span><span>Citizen</span>
+    </button>
+    <button class="portal-btn" data-portal="mp" onclick="switchPortal('mp')">
+      <span>&#127963;</span><span>MP</span>
+    </button>
+    <button class="portal-btn" data-portal="admin" onclick="switchPortal('admin')">
+      <span>&#9881;</span><span>Admin</span>
+    </button>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav"></nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">AK</div>
+      <div class="user-info">
+        <strong id="sidebarUserName">Amit Kumar</strong>
+        <span id="sidebarUserRole">Citizen</span>
+      </div>
+    </div>
+    <a href="index.html" class="btn-back-home">Back to Home</a>
+  </div>
+</aside>
+
+<div class="topbar">
+  <button class="sidebar-toggle" onclick="toggleSidebar()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <div class="topbar-breadcrumb">
+    <span id="topbarPortal">Citizen Portal</span>
+    <span class="breadcrumb-sep">&#8250;</span>
+    <span id="topbarPage">Dashboard</span>
+  </div>
+  <div class="topbar-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="Search issues, reports..."/>
+  </div>
+  <div class="topbar-actions">
+    <button class="topbar-btn notif-btn" title="Notifications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span class="notif-badge">3</span>
+    </button>
+    <div class="topbar-user-chip">
+      <div class="topbar-avatar" id="topbarAvatar">AK</div>
+      <span id="topbarName">Amit Kumar</span>
+    </div>
+  </div>
+</div>
+
+<main class="main-content" id="mainContent">
+  <div class="loading-screen">
+    <div class="loading-spinner"></div>
+    <p>Loading Dashboard...</p>
+  </div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <div class="modal-header">
+    <h3 id="modalTitle">Submit New Issue</h3>
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<script src="scripts/dashboard.js"></script>
+</body>
+</html>
