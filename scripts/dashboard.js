@@ -10,7 +10,7 @@ let sidebarOpen = true;
 const PORTALS = {
   citizen: {
     name: 'Citizen Portal',
-    user: { name: 'Amit Kumar', role: 'Citizen', initials: 'AK', color: 'linear-gradient(135deg,#4F46E5,#7C3AED)' },
+    user: { name: 'Toka Nani', role: 'Team Lead', initials: 'TN', color: 'linear-gradient(135deg,#4F46E5,#7C3AED)', email: 'tokanani@example.com' },
     nav: [
       { id:'dashboard', label:'Dashboard', icon:'home' },
       { id:'submit', label:'Submit Issue', icon:'plus', badge:'New' },
@@ -24,7 +24,7 @@ const PORTALS = {
   },
   mp: {
     name: 'MP Portal',
-    user: { name: 'Rajesh Kumar', role: 'MP, Lucknow East', initials: 'RK', color: 'linear-gradient(135deg,#06B6D4,#0EA5E9)' },
+    user: { name: 'Toka Nani', role: 'MP, Lucknow East', initials: 'TN', color: 'linear-gradient(135deg,#06B6D4,#0EA5E9)' },
     nav: [
       { id:'live-monitoring', label:'Live Monitoring', icon:'monitor', badge:'LIVE' },
       { id:'daily-briefing', label:'AI Daily Briefing', icon:'briefing', badge:'NEW' },
@@ -88,6 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
     sidebarOpen = false;
     updateSidebarState();
   }
+
+  createParticleBackground();
 });
 
 function buildSidebar() {
@@ -120,7 +122,17 @@ function buildSidebar() {
 function switchPortal(portal) {
   currentPortal = portal;
   buildSidebar();
-  loadPage('dashboard');
+  
+  // Filter content based on portal
+  const main = document.getElementById('mainContent');
+  if (portal === 'admin') {
+    main.innerHTML = `<div class="loading-screen"><div class="loading-spinner"></div></div>`;
+    setTimeout(() => {
+      renderAdminPage('dashboard', main);
+    }, 250);
+  } else {
+    loadPage('dashboard');
+  }
 }
 
 function loadPage(page) {
@@ -3031,7 +3043,7 @@ function renderVoiceAssistant(main) {
       </div>
       <div class="languages-grid">
         ${VOICE_ASSISTANT_DATA.languages.map(lang => `
-          <div class="language-card ${VOICE_ASSISTANT_DATA.currentLanguage === lang.code ? 'active' : ''}">
+          <div class="language-card ${VOICE_ASSISTANT_DATA.currentLanguage === lang.code ? 'active' : ''}" onclick="selectLanguage('${lang.code}')">
             <div class="lc-flag">${lang.flag}</div>
             <div class="lc-name">${lang.name}</div>
           </div>
@@ -3046,12 +3058,12 @@ function renderVoiceAssistant(main) {
           <div class="vi-icon">${VOICE_ASSISTANT_DATA.isListening ? '🎤' : VOICE_ASSISTANT_DATA.isSpeaking ? '🔊' : '💬'}</div>
         </div>
       </div>
-      <div class="vi-status">
+      <div class="vi-status" id="voiceStatus">
         ${VOICE_ASSISTANT_DATA.isListening ? 'Listening...' : VOICE_ASSISTANT_DATA.isSpeaking ? 'Speaking...' : 'Ready to assist'}
       </div>
       <div class="vi-controls">
-        <button class="vi-button vi-mic">🎤 Start Listening</button>
-        <button class="vi-button vi-stop">⏹ Stop</button>
+        <button class="vi-button vi-mic" onclick="startListening()">🎤 Start Listening</button>
+        <button class="vi-button vi-stop" onclick="stopListening()">⏹ Stop</button>
       </div>
     </div>
 
@@ -3067,6 +3079,75 @@ function renderVoiceAssistant(main) {
       </div>
     </div>
   `;
+}
+
+function selectLanguage(langCode) {
+  VOICE_ASSISTANT_DATA.currentLanguage = langCode;
+  const lang = VOICE_ASSISTANT_DATA.languages.find(l => l.code === langCode);
+  alert(`Language switched to ${lang.name}`);
+  loadPage('voice-assistant');
+}
+
+let recognition = null;
+
+function startListening() {
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    alert('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
+    return;
+  }
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  recognition.lang = VOICE_ASSISTANT_DATA.currentLanguage === 'hi' ? 'hi-IN' : 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = function() {
+    VOICE_ASSISTANT_DATA.isListening = true;
+    document.getElementById('voiceStatus').textContent = 'Listening...';
+    loadPage('voice-assistant');
+  };
+
+  recognition.onresult = function(event) {
+    const transcript = event.results[0][0].transcript;
+    VOICE_ASSISTANT_DATA.isListening = false;
+    VOICE_ASSISTANT_DATA.isSpeaking = true;
+    document.getElementById('voiceStatus').textContent = 'Processing: ' + transcript;
+    
+    // Simulate AI response
+    setTimeout(() => {
+      alert(`You said: "${transcript}"\n\nAI Response: I understand your request. Processing your command...`);
+      VOICE_ASSISTANT_DATA.isSpeaking = false;
+      document.getElementById('voiceStatus').textContent = 'Ready to assist';
+      loadPage('voice-assistant');
+    }, 1000);
+  };
+
+  recognition.onerror = function(event) {
+    VOICE_ASSISTANT_DATA.isListening = false;
+    document.getElementById('voiceStatus').textContent = 'Error: ' + event.error;
+    loadPage('voice-assistant');
+  };
+
+  recognition.onend = function() {
+    VOICE_ASSISTANT_DATA.isListening = false;
+    if (!VOICE_ASSISTANT_DATA.isSpeaking) {
+      document.getElementById('voiceStatus').textContent = 'Ready to assist';
+      loadPage('voice-assistant');
+    }
+  };
+
+  recognition.start();
+}
+
+function stopListening() {
+  if (recognition) {
+    recognition.stop();
+    VOICE_ASSISTANT_DATA.isListening = false;
+    VOICE_ASSISTANT_DATA.isSpeaking = false;
+    document.getElementById('voiceStatus').textContent = 'Ready to assist';
+    loadPage('voice-assistant');
+  }
 }
 
 // ===== ANALYTICS DATA =====
@@ -3760,7 +3841,7 @@ function renderCitizenPage(page, main) {
   if (page === 'dashboard') {
     main.innerHTML = `
       <div class="page-header">
-        <h1 class="page-title">Welcome back, Amit</h1>
+        <h1 class="page-title">Welcome back, Toka</h1>
         <p class="page-subtitle">Your voice matters. Track your issues and see the impact you're making.</p>
       </div>
       
@@ -3856,8 +3937,16 @@ function renderCitizenPage(page, main) {
     renderMyIssuesPage(main);
   } else if (page === 'ai-reports') {
     renderAIReportsPage(main);
+  } else if (page === 'track') {
+    renderTrackStatus(main);
+  } else if (page === 'community') {
+    renderCommunityPage(main);
+  } else if (page === 'notifications') {
+    renderNotificationsPage(main);
+  } else if (page === 'profile') {
+    renderProfilePage(main);
   } else {
-    main.innerHTML = `<div class="page-header"><h1 class="page-title">${page.charAt(0).toUpperCase() + page.slice(1)}</h1><p class="page-subtitle">Page under construction</p></div>`;
+    main.innerHTML = `<div class="page-header"><h1 class="page-title">${page.charAt(0).toUpperCase() + page.slice(1)}</h1><p class="page-subtitle">Coming soon.</p></div>`;
   }
 }
 
@@ -3883,9 +3972,9 @@ function renderMPPage(page, main) {
   } else if (page === 'profile') {
     renderProfilePage(main);
   } else if (page === 'settings') {
-    renderSettingsPage(main);
+    renderSystemSettings(main);
   } else {
-    main.innerHTML = `<div class="page-header"><h1 class="page-title">${page.charAt(0).toUpperCase() + page.slice(1)}</h1><p class="page-subtitle">Page under construction</p></div>`;
+    main.innerHTML = `<div class="page-header"><h1 class="page-title">${page.charAt(0).toUpperCase() + page.slice(1)}</h1><p class="page-subtitle">Coming soon.</p></div>`;
   }
 }
 
@@ -3894,8 +3983,24 @@ function renderAdminPage(page, main) {
     renderAdminDashboard(main);
   } else if (page === 'ai-center') {
     renderAIIntelligenceCenter(main);
+  } else if (page === 'mps') {
+    renderMPManagement(main);
+  } else if (page === 'ai-monitor') {
+    renderAIMonitor(main);
+  } else if (page === 'analytics') {
+    renderAnalytics(main);
+  } else if (page === 'audit') {
+    renderAuditLogs(main);
+  } else if (page === 'settings') {
+    renderSystemSettings(main);
+  } else if (page === 'reports') {
+    renderReportsCenter(main);
+  } else if (page === 'users') {
+    renderUserManagement(main);
+  } else if (page === 'profile') {
+    renderProfilePage(main);
   } else {
-    main.innerHTML = `<div class="page-header"><h1 class="page-title">${page.charAt(0).toUpperCase() + page.slice(1)}</h1><p class="page-subtitle">Page under construction</p></div>`;
+    main.innerHTML = `<div class="page-header"><h1 class="page-title">${page.charAt(0).toUpperCase() + page.slice(1)}</h1><p class="page-subtitle">Coming soon.</p></div>`;
   }
 }
 
@@ -4589,10 +4694,171 @@ function viewAIReport(issueId) {
           ${renderAITimeline(issue)}
         </div>
       </div>
+
+      <div class="ard-actions">
+        <button class="btn btn-primary" onclick="previewReport('${issue.id}')">👁️ Preview Report</button>
+        <button class="btn btn-secondary" onclick="downloadReport('${issue.id}')">📥 Download PDF</button>
+      </div>
     </div>
   `;
   
   openModal('AI Intelligence Report', content);
+}
+
+function previewReport(issueId) {
+  const issue = ISSUES.find(i => i.id === issueId);
+  if (!issue) return;
+  
+  const report = generateAIReport(issue);
+  const previewWindow = window.open('', '_blank', 'width=800,height=600');
+  previewWindow.document.write(`
+    <html>
+    <head>
+      <title>AI Intelligence Report - ${issue.id}</title>
+      <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .report-container { background: white; padding: 40px; max-width: 800px; margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .report-header { border-bottom: 3px solid #4F46E5; padding-bottom: 20px; margin-bottom: 30px; }
+        .report-title { font-size: 24px; font-weight: bold; color: #333; }
+        .report-id { color: #666; margin-top: 10px; }
+        .report-section { margin-bottom: 25px; }
+        .section-title { font-size: 18px; font-weight: bold; color: #4F46E5; margin-bottom: 15px; }
+        .section-content { line-height: 1.6; color: #444; }
+        .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0; }
+        .grid-item { padding: 10px; background: #f9f9f9; border-radius: 5px; }
+        .grid-label { font-weight: bold; color: #666; font-size: 12px; }
+        .grid-value { color: #333; font-size: 14px; margin-top: 5px; }
+      </style>
+    </head>
+    <body>
+      <div class="report-container">
+        <div class="report-header">
+          <div class="report-title">AI Intelligence Report</div>
+          <div class="report-id">${issue.id} - ${issue.title}</div>
+        </div>
+        <div class="report-section">
+          <div class="section-title">Executive Summary</div>
+          <div class="section-content">${report.executiveSummary}</div>
+        </div>
+        <div class="report-grid">
+          <div class="grid-item">
+            <div class="grid-label">Problem Category</div>
+            <div class="grid-value">${report.problemCategory}</div>
+          </div>
+          <div class="grid-item">
+            <div class="grid-label">Subcategory</div>
+            <div class="grid-value">${report.subcategory}</div>
+          </div>
+          <div class="grid-item">
+            <div class="grid-label">Severity Level</div>
+            <div class="grid-value">${report.severityLevel}</div>
+          </div>
+          <div class="grid-item">
+            <div class="grid-label">Priority Score</div>
+            <div class="grid-value">${report.priorityScore}/100</div>
+          </div>
+          <div class="grid-item">
+            <div class="grid-label">AI Confidence Score</div>
+            <div class="grid-value">${report.aiConfidenceScore}%</div>
+          </div>
+          <div class="grid-item">
+            <div class="grid-label">Estimated Citizens Affected</div>
+            <div class="grid-value">${report.estimatedCitizensAffected.toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="report-section">
+          <div class="section-title">Recommended Immediate Actions</div>
+          <div class="section-content">
+            <ul>
+              ${report.recommendedImmediateActions.map(action => `<li>${action}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        <div class="report-section">
+          <div class="section-title">Expected Benefits After Resolution</div>
+          <div class="section-content">
+            <ul>
+              ${report.expectedBenefitsAfterResolution.map(benefit => `<li>${benefit}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </body>
+    </html>
+  `);
+  previewWindow.document.close();
+}
+
+function downloadReport(issueId) {
+  const issue = ISSUES.find(i => i.id === issueId);
+  if (!issue) return;
+  
+  const report = generateAIReport(issue);
+  const reportContent = `
+AI INTELLIGENCE REPORT
+======================
+Issue ID: ${issue.id}
+Title: ${issue.title}
+Generated: ${new Date().toLocaleDateString()}
+
+EXECUTIVE SUMMARY
+-----------------
+${report.executiveSummary}
+
+PROBLEM DETAILS
+---------------
+Category: ${report.problemCategory}
+Subcategory: ${report.subcategory}
+Severity Level: ${report.severityLevel}
+Priority Score: ${report.priorityScore}/100
+AI Confidence Score: ${report.aiConfidenceScore}%
+Estimated Citizens Affected: ${report.estimatedCitizensAffected.toLocaleString()}
+
+IMPACT ANALYSIS
+---------------
+Short-Term Impact: ${report.shortTermImpact}
+Long-Term Impact: ${report.longTermImpact}
+
+ROOT CAUSE ANALYSIS
+-------------------
+${report.rootCauseAnalysis}
+
+RECOMMENDED IMMEDIATE ACTIONS
+-----------------------------
+${report.recommendedImmediateActions.map((action, i) => `${i + 1}. ${action}`).join('\n')}
+
+EXPECTED BENEFITS
+-----------------
+${report.expectedBenefitsAfterResolution.map((benefit, i) => `${i + 1}. ${benefit}`).join('\n')}
+
+ESTIMATED RESOLUTION TIMELINE
+------------------------------
+${report.estimatedResolutionTimeline}
+
+AI-GENERATED ACTION PLAN
+------------------------
+Phase 1: ${report.aiGeneratedActionPlan.phase1.title}
+${report.aiGeneratedActionPlan.phase1.actions.map(action => `- ${action}`).join('\n')}
+
+Phase 2: ${report.aiGeneratedActionPlan.phase2.title}
+${report.aiGeneratedActionPlan.phase2.actions.map(action => `- ${action}`).join('\n')}
+
+Phase 3: ${report.aiGeneratedActionPlan.phase3.title}
+${report.aiGeneratedActionPlan.phase3.actions.map(action => `- ${action}`).join('\n')}
+
+---
+Generated by JanVoice AI Decision Intelligence Platform
+  `;
+  
+  const blob = new Blob([reportContent], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `AI_Report_${issue.id}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 function renderAIInbox(main) {
@@ -4731,6 +4997,19 @@ function renderMyIssuesPage(main) {
   `;
 }
 
+function renderAdminGraph() {
+  const data = [
+    { label: 'Jan', value: 1200 },
+    { label: 'Feb', value: 1450 },
+    { label: 'Mar', value: 1800 },
+    { label: 'Apr', value: 2100 },
+    { label: 'May', value: 1950 },
+    { label: 'Jun', value: 2400 },
+  ];
+  const colors = ['#4F46E5', '#06B6D4', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
+  return barChart(data, colors);
+}
+
 function renderAdminDashboard(main) {
   main.innerHTML = `
     <div class="page-header">
@@ -4771,6 +5050,18 @@ function renderAdminDashboard(main) {
           <div class="card-title">
             <span class="card-title-icon">📊</span>
             System Statistics
+          </div>
+        </div>
+        <div class="card-body">
+          ${renderAdminGraph()}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-title-icon">📈</span>
+            Platform Statistics
           </div>
         </div>
         <div class="card-body">
@@ -4816,15 +5107,242 @@ function renderAdminDashboard(main) {
               <span class="ams-label">Categories Learned</span>
               <span class="ams-value">47</span>
             </div>
-            <div class="ams-item">
-              <span class="ams-label">Confidence Score</span>
-              <span class="ams-value">94.2%</span>
+          </div>
+          ${renderAIModelGraph()}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderAIModelGraph() {
+  const data = [
+    { label: 'Infrastructure', value: 85 },
+    { label: 'Healthcare', value: 92 },
+    { label: 'Education', value: 88 },
+    { label: 'Water', value: 90 },
+    { label: 'Electricity', value: 87 },
+  ];
+  const colors = ['#4F46E5', '#06B6D4', '#10B981', '#F59E0B', '#EF4444'];
+  return barChart(data, colors);
+}
+
+function inviteUser() {
+  const content = `
+    <form class="invite-form" onsubmit="handleInviteSubmit(event)">
+      <div class="form-group">
+        <label class="form-label">Email Address *</label>
+        <input type="email" class="form-control" placeholder="user@example.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input type="text" class="form-control" placeholder="John Doe" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Role *</label>
+        <select class="form-control" required>
+          <option value="">Select role</option>
+          <option value="citizen">Citizen</option>
+          <option value="mp">Member of Parliament</option>
+          <option value="admin">Administrator</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Constituency (for MPs)</label>
+        <input type="text" class="form-control" placeholder="e.g., Lucknow East">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Personal Message (Optional)</label>
+        <textarea class="form-control" rows="3" placeholder="Add a personal message to the invitation..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Send Invitation</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      </div>
+    </form>
+  `;
+  openModal('Invite New User', content);
+}
+
+function handleInviteSubmit(event) {
+  event.preventDefault();
+  const form = event.target;
+  const email = form.querySelector('input[type="email"]').value;
+  const name = form.querySelector('input[type="text"]').value;
+  const role = form.querySelector('select').value;
+  
+  alert(`Invitation sent successfully to ${email}!\n\nName: ${name}\nRole: ${role}\n\nThey will receive an email with registration instructions.`);
+  closeModal();
+}
+
+function renderUserManagement(main) {
+  main.innerHTML = `
+    <div class="page-header">
+      <h1 class="page-title">User Management</h1>
+      <p class="page-subtitle">Manage platform users, roles, and permissions</p>
+      <button class="btn btn-primary" onclick="inviteUser()">+ Invite User</button>
+    </div>
+
+    <div class="user-management-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-title-icon">👥</span>
+            Active Users
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="user-list">
+            <div class="user-item">
+              <div class="user-avatar" style="background: linear-gradient(135deg,#4F46E5,#7C3AED)">TN</div>
+              <div class="user-info">
+                <div class="user-name">Toka Nani</div>
+                <div class="user-role">Team Lead</div>
+              </div>
+              <div class="user-status">Active</div>
+            </div>
+            <div class="user-item">
+              <div class="user-avatar" style="background: linear-gradient(135deg,#06B6D4,#0EA5E9)">RK</div>
+              <div class="user-info">
+                <div class="user-name">Rajesh Kumar</div>
+                <div class="user-role">MP, Lucknow East</div>
+              </div>
+              <div class="user-status">Active</div>
+            </div>
+            <div class="user-item">
+              <div class="user-avatar" style="background: linear-gradient(135deg,#10B981,#059669)">AM</div>
+              <div class="user-info">
+                <div class="user-name">Anita Mehta</div>
+                <div class="user-role">System Administrator</div>
+              </div>
+              <div class="user-status">Active</div>
             </div>
           </div>
         </div>
       </div>
     </div>
   `;
+}
+
+function renderMPManagement(main) {
+  main.innerHTML = `
+    <div class="page-header">
+      <h1 class="page-title">MP Management</h1>
+      <p class="page-subtitle">Manage Members of Parliament and their constituencies</p>
+      <button class="btn btn-primary" onclick="registerNewMP()">+ Register New MP</button>
+    </div>
+
+    <div class="mp-management-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-title-icon">🏛️</span>
+            Active MPs
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="user-list">
+            <div class="user-item">
+              <div class="user-avatar" style="background: linear-gradient(135deg,#06B6D4,#0EA5E9)">TN</div>
+              <div class="user-info">
+                <div class="user-name">Toka Nani</div>
+                <div class="user-role">MP, Lucknow East</div>
+              </div>
+              <div class="user-status">Active</div>
+            </div>
+            <div class="user-item">
+              <div class="user-avatar" style="background: linear-gradient(135deg,#8B5CF6,#EC4899)">SK</div>
+              <div class="user-info">
+                <div class="user-name">Suresh Kumar</div>
+                <div class="user-role">MP, Varanasi</div>
+              </div>
+              <div class="user-status">Active</div>
+            </div>
+            <div class="user-item">
+              <div class="user-avatar" style="background: linear-gradient(135deg,#F59E0B,#EF4444)">PS</div>
+              <div class="user-info">
+                <div class="user-name">Priya Singh</div>
+                <div class="user-role">MP, Kanpur</div>
+              </div>
+              <div class="user-status">Active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function registerNewMP() {
+  // Create a sample registration document
+  const documentContent = `
+MEMBER OF PARLIAMENT REGISTRATION FORM
+========================================
+
+Government of India
+Ministry of Parliamentary Affairs
+
+REGISTRATION DETAILS
+--------------------
+Registration Date: ${new Date().toLocaleDateString()}
+Registration ID: MP-${Date.now().toString().slice(-6)}
+
+PERSONAL INFORMATION
+--------------------
+Full Name: [Enter Full Name]
+Date of Birth: [Enter DOB]
+Gender: [Select Gender]
+Father's Name: [Enter Father's Name]
+Mother's Name: [Enter Mother's Name]
+Permanent Address: [Enter Permanent Address]
+Contact Number: [Enter Contact Number]
+Email Address: [Enter Email Address]
+
+CONSTITUENCY INFORMATION
+-----------------------
+Constituency Name: [Enter Constituency Name]
+State/UT: [Enter State/UT]
+Parliamentary Type: [Lok Sabha / Rajya Sabha]
+Term Start Date: [Enter Term Start Date]
+Political Party: [Enter Political Party]
+
+EDUCATIONAL QUALIFICATIONS
+-------------------------
+Highest Qualification: [Enter Qualification]
+University/Institution: [Enter Institution]
+Year of Passing: [Enter Year]
+
+DECLARATION
+-----------
+I hereby declare that the information provided above is true and correct to the best of my knowledge and belief.
+
+Signature: ______________________
+Date: ______________________
+
+FOR OFFICIAL USE ONLY
+---------------------
+Verification Status: [Pending/Verified]
+Verified By: [Officer Name]
+Verification Date: [Enter Date]
+Approved By: [Approving Authority]
+Approval Date: [Enter Date]
+
+---
+This document is generated by JanVoice AI Decision Intelligence Platform
+For official use only. Any unauthorized reproduction is prohibited.
+  `;
+
+  const blob = new Blob([documentContent], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'MP_Registration_Form.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  alert('MP Registration Form document has been downloaded. Please fill it out and submit to the appropriate authority.');
 }
 
 function openSubmitModal() {
@@ -4865,4 +5383,30 @@ function openSubmitModal() {
 
 function viewIssueDetail(issueId) {
   viewAIReport(issueId);
+}
+
+function createParticleBackground() {
+  let container = document.getElementById('particle-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'particle-container';
+    container.className = 'particle-container';
+    document.body.prepend(container);
+  } else {
+    container.innerHTML = '';
+  }
+
+  const particleCount = window.innerWidth < 768 ? 30 : 60;
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    const size = Math.random() * 4 + 1;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.left = Math.random() * 100 + 'vw';
+    particle.style.top = Math.random() * 100 + 'vh';
+    particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+    particle.style.animationDelay = (Math.random() * 5) + 's';
+    container.appendChild(particle);
+  }
 }
